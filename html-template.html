@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{OFFER_NAME}}</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #1a1a1a;
+    --muted: #555;
+    --accent: #6b3fa0;
+    --accent-soft: #f3edfa;
+    --border: #e5e0d6;
+    --warn-bg: #fff4e6;
+    --warn-border: #ff8c00;
+    --warn-text: #663800;
+    --max: 720px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.6; margin: 0; padding: 0;
+  }
+  main { max-width: var(--max); margin: 0 auto; padding: 24px; }
+
+  /* DISCLAIMER — non-removable, always visible at top */
+  .disclaimer {
+    background: var(--warn-bg);
+    border: 3px solid var(--warn-border);
+    color: var(--warn-text);
+    padding: 24px;
+    margin-bottom: 40px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .disclaimer h2 {
+    font-size: 18px;
+    margin: 0 0 12px;
+    color: var(--warn-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .disclaimer ul { margin: 8px 0 0 20px; padding: 0; }
+  .disclaimer li { margin-bottom: 4px; }
+
+  /* Gate-check — shows which sections filled vs missing */
+  .gate-check {
+    background: #f0f0f0;
+    border-left: 4px solid var(--accent);
+    padding: 16px 20px;
+    margin-bottom: 32px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+  }
+  .gate-check h3 {
+    font-family: -apple-system, sans-serif;
+    margin: 0 0 8px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .gate-pass { color: #2d7a2d; }
+  .gate-missing { color: #b03030; font-weight: 600; }
+
+  /* Page content */
+  section { padding: 40px 0; border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+  .block-label {
+    text-transform: uppercase; font-size: 11px; letter-spacing: 2px;
+    color: var(--accent); font-weight: 600; margin-bottom: 12px;
+  }
+  h1 { font-size: 40px; line-height: 1.15; margin: 0 0 16px; font-weight: 800; }
+  h2 { font-size: 28px; line-height: 1.2; margin: 32px 0 12px; font-weight: 700; }
+  h3 { font-size: 20px; margin: 24px 0 8px; font-weight: 700; }
+  .prehead { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+  .deck { font-size: 20px; color: var(--muted); margin: 8px 0 24px; font-weight: 400; }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 8px; }
+  blockquote {
+    border-left: 3px solid var(--accent);
+    margin: 24px 0; padding: 8px 20px;
+    background: var(--accent-soft);
+    font-style: italic;
+  }
+  .cta {
+    display: inline-block; background: var(--accent); color: white;
+    padding: 16px 32px; border-radius: 8px; font-weight: 700;
+    text-decoration: none; margin: 16px 0;
+    font-size: 16px;
+  }
+  .cta:hover { background: #5a3585; }
+  .placeholder {
+    background: #fff3cd; color: #664d03;
+    padding: 2px 6px; border-radius: 3px;
+    font-family: monospace; font-size: 0.9em;
+  }
+  .needs-customizing {
+    background: #ffe0e0; color: #800;
+    padding: 2px 6px; border-radius: 3px;
+    font-family: monospace; font-size: 0.85em;
+    font-weight: 600;
+  }
+  .proof-bar {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 8px;
+    margin: 16px 0;
+  }
+  .proof-bar ul { list-style: none; padding-left: 0; }
+  .proof-bar li { padding: 4px 0; }
+  .testimonial {
+    background: white;
+    border-left: 4px solid var(--accent);
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .testimonial-pullquote {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .module {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 8px;
+    margin: 16px 0;
+  }
+  .module h4 {
+    margin: 0 0 8px;
+    font-size: 18px;
+  }
+  .guarantee-box {
+    background: var(--accent-soft);
+    border: 2px dashed var(--accent);
+    padding: 24px;
+    border-radius: 8px;
+    margin: 24px 0;
+  }
+  .price-box {
+    background: white;
+    border: 2px solid var(--accent);
+    padding: 24px;
+    border-radius: 8px;
+    text-align: center;
+    margin: 24px 0;
+  }
+  .price-amount {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--accent);
+    margin: 8px 0;
+  }
+  .faq-item { margin-bottom: 20px; }
+  .faq-q { font-weight: 700; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ====================================================== -->
+  <!-- MANDATORY DISCLAIMER — DO NOT REMOVE BEFORE PUBLISHING -->
+  <!-- ====================================================== -->
+  <div class="disclaimer">
+    <h2>⚠️ Read this before you ship this page</h2>
+    <p>This page was drafted by AI using a sales framework that drove <strong>$10M+ in personal sales and $1M+ for clients</strong> (Virgil Brewster's method).</p>
+    <p><strong>AI is not perfect. The framework is. The words need YOU.</strong></p>
+    <p>Before publishing:</p>
+    <ul>
+      <li>Read every line out loud.</li>
+      <li>Replace every <span class="placeholder">[TESTIMONIAL NEEDED]</span> / <span class="placeholder">[RESULT NEEDED]</span> with real proof.</li>
+      <li>Cut anything that sounds generic.</li>
+      <li>Add the specific details only YOU know.</li>
+      <li>Run the headline past 3 people who fit your ICP.</li>
+      <li>If you see <span class="needs-customizing">[VOICE NEEDS CUSTOMIZING]</span> notes, fill in your <code>voice-template.md</code> and re-run the skill — this draft is in Virgil's voice, not yours.</li>
+    </ul>
+    <p><strong>The skill gives you a draft. You ship the page.</strong></p>
+    <p style="margin-bottom: 0; font-size: 13px;"><em>Delete this disclaimer block ONLY after you've reviewed and edited the page top-to-bottom.</em></p>
+  </div>
+
+  <!-- ====================================================== -->
+  <!-- GATE-CHECK — shows which of the 18 sections were filled -->
+  <!-- ====================================================== -->
+  <div class="gate-check">
+    <h3>Gate Check — 18 Sections</h3>
+    {{GATE_CHECK_HTML}}
+  </div>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 1-3: PREHEAD + HEADLINE + DECK -->
+  <!-- ====================================================== -->
+  <section>
+    <div class="prehead">{{PREHEAD}}</div>
+    <h1>{{HEADLINE}}</h1>
+    <p class="deck">{{DECK_COPY}}</p>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 4: PROOF BAR -->
+  <!-- ====================================================== -->
+  <section>
+    <div class="block-label">Who we've helped</div>
+    <div class="proof-bar">
+      {{PROOF_BAR_HTML}}
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 5: LEAD (9 moves, 150-200 words) -->
+  <!-- ====================================================== -->
+  <section>
+    {{LEAD_HTML}}
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 6: PROBLEM COPY — SYMPTOMS -->
+  <!-- ====================================================== -->
+  <section>
+    <div class="block-label">The reality</div>
+    {{PROBLEM_SYMPTOMS_HTML}}
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 7: AGITATION -->
+  <!-- ====================================================== -->
+  <section>
+    {{AGITATION_HTML}}
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 8: TRANSITION -->
+  <!-- ====================================================== -->
+  <section>
+    {{TRANSITION_HTML}}
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 9: STORY (10 beats, no visible labels) -->
+  <!-- ====================================================== -->
+  <section>
+    <div class="block-label">The story</div>
+    {{STORY_HTML}}
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 10: VALUE PROP + BIG BENEFITS -->
+  <!-- ====================================================== -->
+  <section>
+    <h2>{{VALUE_PROP_HEADLINE}}</h2>
+    {{BIG_BENEFITS_HTML}}
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 11: FIRST CTA — BENEFIT BUTTON (above offer) -->
+  <!-- ====================================================== -->
+  <section style="text-align: center;">
+    <a href="{{CTA_URL}}" class="cta">{{CTA_TEXT_1}}</a>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 12: WHAT HAPPENS ON THE CALL / AFTER PURCHASE -->
+  <!-- ====================================================== -->
+  <section>
+    <div class="block-label">What happens next</div>
+    {{WHAT_HAPPENS_HTML}}
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 13: LET ME INTRODUCE MYSELF / WHO'S BEHIND THIS -->
+  <!-- ====================================================== -->
+  <section>
+    <div class="block-label">Who's behind this</div>
+    {{INTRO_HTML}}
+    <!-- If there's a separate instructor for workshops/courses, expand below -->
+    {{INSTRUCTOR_BIO_HTML}}
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 14: THE OFFER (14 elements) -->
+  <!-- ====================================================== -->
+  <section>
+    <div class="block-label">The offer</div>
+    <h2>{{OFFER_NAME}}</h2>
+    {{OFFER_INTRO_HTML}}
+
+    <h3>What you get</h3>
+    {{OFFER_MODULES_HTML}}
+
+    <h3>Bonuses</h3>
+    {{BONUSES_HTML}}
+
+    <h3>What people say</h3>
+    {{TESTIMONIALS_HTML}}
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECOND CTA — after offer -->
+  <!-- ====================================================== -->
+  <section style="text-align: center;">
+    <a href="{{CTA_URL}}" class="cta">{{CTA_TEXT_2}}</a>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 15: PRICE JUSTIFICATION (4 beats) -->
+  <!-- ====================================================== -->
+  <section>
+    <div class="block-label">The investment</div>
+    {{PRICE_JUSTIFICATION_HTML}}
+    <div class="price-box">
+      <div class="price-amount">{{PRICE}}</div>
+      <a href="{{CTA_URL}}" class="cta">{{CTA_TEXT_3}}</a>
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 16: GUARANTEE (named, 7 beats) -->
+  <!-- ====================================================== -->
+  <section>
+    <div class="guarantee-box">
+      <h2>{{GUARANTEE_NAME}}</h2>
+      {{GUARANTEE_HTML}}
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 17: CTA RECAP CLOSE -->
+  <!-- ====================================================== -->
+  <section>
+    <div class="block-label">In short</div>
+    {{RECAP_HTML}}
+    <p style="text-align: center;">
+      <a href="{{CTA_URL}}" class="cta">{{CTA_TEXT_4}}</a>
+    </p>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SECTION 18: FAQ (4-6 questions, first sums up offer) -->
+  <!-- ====================================================== -->
+  <section>
+    <h2>FAQ</h2>
+    {{FAQ_HTML}}
+    <p style="text-align: center; margin-top: 32px;">
+      <a href="{{CTA_URL}}" class="cta">{{CTA_TEXT_5}}</a>
+    </p>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- FOOTER — disclaimer link reminder -->
+  <!-- ====================================================== -->
+  <section style="text-align: center; font-size: 13px; color: var(--muted);">
+    <p>Draft generated by sales-page skill • Framework: Virgil Brewster's $10M+ method</p>
+    <p><em>Remember to remove the disclaimer block above once you've reviewed every line.</em></p>
+  </section>
+
+</main>
+</body>
+</html>
