@@ -1,8 +1,14 @@
-# Craft Rules — Sentence-Level Writing
+# Craft Rules: Sentence-Level Writing
 
 Apply every rule to every sentence of the draft. These are the rules that separate a sales page that converts from a sales page that gets skimmed and closed.
 
 Pulled from a decade of high-converting copy. Each rule earns its keep.
+
+---
+
+## Rule 0 (absolute): Never use the em dash
+
+Never put an em dash (`—`) in the copy. It reads as AI-generated and off-brand. Use a period, comma, colon, parentheses, or rephrase the sentence. A regular hyphen (`-`) is fine. This overrides every other rule and applies to every headline, sentence, button, and the disclaimer.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: sales-page
-description: "Draft a full sales page using the framework Virgil Brewster used to drive $10M+ in personal sales and $1M+ for clients. Bundled blueprint (18 sections), sentence craft rules, and a voice template you customize. Saves HTML and opens in your browser. Every output includes a mandatory disclaimer reminding you to read every line and edit before publishing — AI is not perfect. MANDATORY triggers on: sales page, landing page, draft a sales page, write a sales page, sales-page, /sales-page, build a landing page, make me a sales page."
+description: "Draft a full sales page using the framework Virgil Brewster used to drive $10M+ in personal sales and $1M+ for clients. Bundled blueprint (18 sections), sentence craft rules, and a voice template you customize. Saves HTML and opens in your browser. Every output includes a mandatory disclaimer reminding you to read every line and edit before publishing. AI is not perfect. MANDATORY triggers on: sales page, landing page, draft a sales page, write a sales page, sales-page, /sales-page, build a landing page, make me a sales page."
 ---
 
 # Sales Page Skill
@@ -20,6 +20,7 @@ Draft a full sales page using a battle-tested 18-section framework. Output is sa
 5. **Apply the full 18-section framework. Never trim to 5 blocks.** Read `framework.md` — do not improvise the structure.
 6. **One file write per run.** On "ship it," auto-save to the active project folder, auto-open in browser. Don't paste HTML inline.
 7. **Always include the mandatory disclaimer** baked into `html-template.html`. Never strip it from the output.
+8. **Never use the em dash (`—`) anywhere in the output.** Not in headlines, body, buttons, or the disclaimer. Use a period, comma, colon, parentheses, or rephrase. This is absolute. (A regular hyphen `-` is fine.)
 
 ---
 
@@ -201,16 +202,16 @@ User requests a change → state which section(s) you're rewriting before rewrit
 
 On "ship it":
 
-1. **Save location:** `{skill-folder}/outputs/` — the `outputs/` subfolder inside this skill folder. Always. No asking.
+1. **Save location:** `./outputs/` in the **current working directory** (the folder the user has open). Create `outputs/` if it does not exist. Do NOT save inside the skill's own folder: when the skill is installed or uploaded, that resolves to a hidden system path (`~/Library/Application Support/Claude/...`) the user cannot find. If the working directory is not writable or is itself a hidden system path, fall back to `~/Downloads/`. No asking.
 2. **Build filename:** `sales-page-{slug}-{YYYY-MM-DD}.html`
-3. **Slug rules:** lowercase, spaces→dashes, a-z + 0-9 + dash only, max 40 chars, no slashes.
-4. **Versioning:** if a file with the same name already exists, append `-v2`, `-v3`, etc. — never overwrite.
+3. **Slug rules:** lowercase, spaces to dashes, a-z + 0-9 + dash only, max 40 chars, no slashes.
+4. **Versioning:** if a file with the same name already exists, append `-v2`, `-v3`, etc. Never overwrite.
 5. **HTML-escape every placeholder value** (`&`, `<`, `>`, `"`) before writing.
 6. **Write the file** to `outputs/{filename}.html`.
 7. **Open in browser:** `open {path}` (macOS) or `xdg-open {path}` (Linux) or `start {path}` (Windows).
 8. **Report:** full path + byte count + gate-check summary (sections hit / sections missing with reason) + voice status (filled / fallback used).
 
-The user can move the file out of `outputs/` later if they want to host it elsewhere. The skill always drops new pages here so they're easy to find.
+The file lands in the folder the user is working in, so it is easy to find. Report the absolute path. The user can move it later if they want to host it elsewhere.
 
 ---
 
